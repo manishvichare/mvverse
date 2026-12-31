@@ -1,17 +1,9 @@
 import { skillsApi } from "@/lib/api";
-import type { Skill } from "@/lib/types";
 import { groupSkillsByCategory, isCurrentlyLearning } from "@/lib/skill-groups";
 import { pageSeo } from "@/lib/site-seo";
+import { SkillCategoryCard, SkillTagList } from "@/components/skills/SkillTagList";
 
 export const metadata = pageSeo("/skills", "Skills — Manish Vichare", "Technical skills and current learning areas of Manish Vichare.");
-
-function SkillTags({ skills }: { skills: Skill[] }) {
-  return (
-    <ul className="skills-page-tags">
-      {skills.map(skill => <li key={skill.id}>{skill.name}</li>)}
-    </ul>
-  );
-}
 
 export default async function SkillsPage() {
   const skills = await skillsApi.list().catch(() => []);
@@ -33,10 +25,7 @@ export default async function SkillsPage() {
         {categories.length > 0 && (
           <div className="skills-page-grid">
             {categories.map(({ category, items }) => (
-              <section key={category} className="skills-page-card">
-                <h2>{category}</h2>
-                <SkillTags skills={items} />
-              </section>
+              <SkillCategoryCard key={category} category={category} skills={items} />
             ))}
           </div>
         )}
@@ -44,7 +33,7 @@ export default async function SkillsPage() {
         {learning.length > 0 && (
           <section className="skills-page-learning">
             <h2>Currently learning</h2>
-            <SkillTags skills={learning} />
+            <SkillTagList skills={learning} />
           </section>
         )}
       </div>

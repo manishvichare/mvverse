@@ -949,11 +949,17 @@ body { margin: 0; }
   padding: 20px;
 }
 .skills-page-card h2, .skills-page-learning h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: #70d1f1;
   font-size: 19px;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+.skills-page-card .home-skills-card-title { display: flex; align-items: center; gap: 8px; color: #70d1f1; font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+.skills-page-card .skills-page-heading--neon { text-shadow: 0 0 7px #ff2d9570; }
+.skills-page-heading-icon { width: 24px; height: 24px; object-fit: contain; flex: 0 0 24px; }
 .skills-page-tags {
   display: flex;
   flex-wrap: wrap;
@@ -963,6 +969,9 @@ body { margin: 0; }
   list-style: none;
 }
 .skills-page-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   max-width: 100%;
   padding: 5px 11px;
   border: 1px solid #007ba75c;
@@ -973,6 +982,8 @@ body { margin: 0; }
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
+.skills-page-tag-icon { width: 18px; height: 18px; object-fit: contain; flex: 0 0 18px; }
+.skills-page-tag-icon-text { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; font-size: 15px; line-height: 1; }
 .skills-page-learning {
   margin-top: 20px;
   border-color: #ff2d9555;
