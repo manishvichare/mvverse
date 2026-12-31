@@ -39,20 +39,18 @@ export default function ContactPage() {
   return (
     <div className="ai-grid-pattern min-h-screen pb-24 pt-12">
       <div className="mx-auto max-w-2xl px-6">
-        <div className="text-center max-w-lg mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-1 text-xs font-semibold text-accent dark:border-ai-violet/30 dark:bg-ai-violet/10 dark:text-ai-violet">
-            <span>✉</span> Say hello
-          </div>
+        <div className="text-center max-w-lg mx-auto" data-scroll-reveal>
           <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl dark:text-neutral-50">
-            Get in Touch
+            Send a Signal
           </h1>
+          <p className="comic-section-label">Contact</p>
           <p className="mt-2 text-sm sm:text-base text-muted">
             For internship opportunities, project conversations, or a quick hello, I&apos;d be glad to hear from you.
           </p>
         </div>
 
         {status === "sent" ? (
-          <div className="mt-10 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-6 text-center text-emerald-600 dark:text-emerald-400">
+          <div className="mt-10 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-6 text-center text-emerald-600 dark:text-emerald-400" data-scroll-reveal>
             <span className="text-3xl">✓</span>
             <h3 className="mt-2 font-display text-lg font-bold">Thanks for reaching out</h3>
             <p className="mt-1 text-sm">Thanks for reaching out — I&apos;ll review and get back to you shortly.</p>
@@ -61,6 +59,7 @@ export default function ContactPage() {
           <form
             onSubmit={handleSubmit}
             className="glass-card mt-10 space-y-5 rounded-2xl p-6 sm:p-8 shadow-sm dark:border-neutral-800"
+            data-scroll-reveal
           >
             <div>
               <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-muted">

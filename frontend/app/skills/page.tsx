@@ -14,15 +14,16 @@ export default async function SkillsPage() {
   return (
     <div className="skills-page ai-grid-pattern">
       <div className="portfolio-container">
-        <header className="skills-page-header">
-          <h1>Technical skills</h1>
+        <header className="skills-page-header" data-scroll-reveal>
+          <h1>Superpowers</h1>
+          <p className="comic-section-label">Skills</p>
           <p>Tools and topics grouped by area.</p>
         </header>
 
         {groups.length === 0 && <p className="skills-page-empty">No skills added yet.</p>}
 
         {categories.length > 0 && (
-          <div className="skills-page-grid">
+          <div className="skills-page-grid" data-scroll-reveal>
             {categories.map(({ category, items }) => (
               <SkillCategoryCard key={category} category={category} skills={items} />
             ))}
@@ -30,7 +31,7 @@ export default async function SkillsPage() {
         )}
 
         {learning.length > 0 && (
-          <section className="skills-page-learning">
+          <section className="skills-page-learning" data-scroll-reveal>
             <h2>Currently learning</h2>
             <SkillTagList skills={learning} />
           </section>

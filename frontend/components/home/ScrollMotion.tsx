@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-export function ScrollMotion({ children }: { children: ReactNode }) {
+export function ScrollMotion({ children, className = "portfolio-home" }: { children: ReactNode; className?: string }) {
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export function ScrollMotion({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="portfolio-home" ref={container}>
+    <div className={className} ref={container}>
       {children}
     </div>
   );

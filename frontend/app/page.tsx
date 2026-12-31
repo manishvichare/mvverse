@@ -27,11 +27,11 @@ export default async function HomePage() {
       <section className="portfolio-hero">
         <div className="portfolio-container hero-grid">
           <div className="hero-copy">
-            <h1><strong>Learning AI.</strong><br /><em>Building it.</em></h1>
+            <h1 className="comic-hero-heading"><strong>Learning AI.</strong><br /><em>Building it.</em></h1>
             <p className="hero-name">I’m {name}</p>
             <p className="hero-description">I turn ideas in AI and Machine Learning into practical projects and technical blogs.</p>
             <div className="hero-actions">
-              <a className="primary-action" href="#work">Explore projects </a>
+              <a className="primary-action" href="#work">Explore Projects</a>
               <a className="secondary-action" href="#technical-notes">Read technical blogs </a>
             </div>
           </div>
@@ -42,7 +42,7 @@ export default async function HomePage() {
       <section id="work" className="work-section">
         <div className="portfolio-container">
           <div className="section-heading" data-scroll-reveal>
-            <h2>Selected projects</h2>
+            <div><h2>Missions</h2><p className="comic-section-label">Projects</p></div>
             <Link href="/projects" className="text-link">All projects </Link>
           </div>
           {showcase.length ? (

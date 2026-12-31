@@ -2,10 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Speedy";
+  src: url("/fonts/SpeedyRegular-7BLoE.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --font-body: "Inter", sans-serif;
   --font-display: "Fraunces", serif;
   --font-mono: "JetBrains Mono", monospace;
+  --font-comic: "Speedy", Impact, sans-serif;
 }
 
 * {
@@ -364,11 +373,29 @@ body { margin: 0; }
   --neon-black: #0A0A0A;
   --neon-blue: #007BA7;
   --neon-pink: #FF2D95;
+  --comic-red: #f13b4f;
+  --comic-blue: #70d1f1;
   --site-text: #f0f5fa;
   --site-muted: #a3b0bd;
   min-height: 100vh;
   background: var(--neon-black);
   color: var(--site-text);
+}
+.public-site :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-comic), Impact, sans-serif;
+  letter-spacing: 0;
+  text-wrap: balance;
+  text-shadow: 1px 1px 0 #f13b4f40, -1px -1px 0 #007ba740;
+}
+.public-site :is(button, .primary-action, .secondary-action, .live-demo-link, .nav-contact, .about-socials a, .about-resume-button) {
+  font-family: var(--font-comic), Impact, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.public-site :is(button, .primary-action, .secondary-action, .live-demo-link, .nav-contact, .about-socials a, .about-resume-button):hover:not(:disabled) {
+  transform: translateY(-1px);
 }
 .public-site .portfolio-header {
   background: #0A0A0A;
@@ -435,9 +462,9 @@ body { margin: 0; }
 .public-site .nav-links a { color: #aabac8; }
 .public-site .nav-links a:hover, .public-site .nav-links a[aria-current] { color: #FF2D95; }
 .public-site .nav-links .nav-contact {
-  color: #FF2D95;
-  border-color: #FF2D95;
-  background: #FF2D950c;
+  color: var(--comic-red);
+  border-color: var(--comic-red);
+  background: #f13b4f0c;
 }
 .public-site .menu-toggle { background: #0e1920; color: #79d4f4; border-color: #007BA766; }
 .public-site .portfolio-home { background: #0A0A0A; color: #f0f5fa; }
@@ -473,26 +500,40 @@ body { margin: 0; }
 }
 .public-site .hero-copy h1 strong {
   font-weight: inherit;
-  color: #42bce8;
-  text-shadow: 0 0 32px #007BA75c;
+  color: var(--comic-blue);
+  text-shadow: 1px 1px 0 #f13b4f66, -1px -1px 0 #007ba766;
 }
-.public-site .hero-copy h1 em { color: #FF2D95; text-shadow: 0 0 28px #FF2D9540; }
+.public-site .hero-copy h1 em { color: var(--comic-red); text-shadow: 1px 1px 0 #007ba777, -1px -1px 0 #f13b4f66; }
+.public-site .hero-copy h1.comic-hero-heading {
+  margin: 12px 0 14px;
+  font-size: clamp(28px, 3.5vw, 42px);
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.public-site .hero-tagline {
+  margin: 0 0 8px;
+  color: var(--comic-blue);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.5;
+}
 .public-site .hero-name { margin: 0 0 7px; color: #f0f4f8; font-size: 19px; font-weight: 650; }
 .public-site .hero-description { color: #a3b0bd; font-size: 17px; max-width: 460px; }
 .public-site .hero-actions { margin-top: 28px; }
 .public-site .primary-action {
-  background: #FF2D95; color: #0A0A0A; border-color: #FF2D95;
-  box-shadow: 0 0 24px #FF2D9533;
+  background: var(--comic-red); color: #0A0A0A; border-color: var(--comic-red);
+  box-shadow: 0 3px 14px #f13b4f38;
 }
-.public-site .primary-action:hover { background: #ff65ae; }
+.public-site .primary-action:hover { background: #ff6573; }
 .public-site .contact-submit {
-  background: #ff2d95;
+  background: var(--comic-red);
   color: #0a0a0a;
-  border: 1px solid #ff2d95;
-  box-shadow: 0 0 18px #ff2d9533;
+  border: 1px solid var(--comic-red);
+  box-shadow: 0 3px 14px #f13b4f38;
   font-weight: 700;
 }
-.public-site .contact-submit:hover:not(:disabled) { background: #ff65ae; }
+.public-site .contact-submit:hover:not(:disabled) { background: #ff6573; }
 .public-site .contact-submit:focus-visible { outline: 2px solid #65d4ff; outline-offset: 3px; }
 .public-site .contact-submit:disabled { opacity: .65; }
 .public-site .secondary-action {
@@ -509,6 +550,23 @@ body { margin: 0; }
 }
 .public-site .note-card h3 { margin-top: 0; }
 .public-site .eyebrow { display: none; }
+.comic-section-label {
+  margin: 4px 0 0;
+  color: #a3b0bd;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+}
+.about-person-name {
+  margin: 6px 0 0;
+  color: #f0f5fa;
+  font-size: 18px;
+  font-weight: 650;
+}
 .neural-art { height: 490px; position: relative; min-width: 0; }
 .neural-art canvas { display: block; width: 100%; height: 100%; }
 .neural-interactive {
@@ -594,7 +652,7 @@ body { margin: 0; }
   background: radial-gradient(ellipse at 90% 0%, #007BA740, transparent 55%), #0b141a;
   border: 1px solid #007BA744;
 }
-.public-site .connect-inner .primary-action { background: #FF2D95; color: #0A0A0A; border-color: #FF2D95; }
+.public-site .connect-inner .primary-action { background: var(--comic-red); color: #0A0A0A; border-color: var(--comic-red); }
 .public-site .portfolio-footer { background: #0A0A0A; border-color: #007BA744; color: #f0f5fa; }
 .public-site .footer-inner p, .public-site .footer-inner > span,
 .public-site .footer-links a { color: #a3b0bd; }
@@ -633,6 +691,8 @@ body { margin: 0; }
   .public-site .hero-grid { grid-template-columns: 1fr; gap: 0; min-height: 0; }
   .public-site .hero-copy { padding: 16px 0 0; }
   .public-site .hero-copy h1 { margin-top: 8px; font-size: clamp(46px, 11vw, 74px); }
+  .public-site .hero-copy h1.comic-hero-heading { margin: 12px 0 14px; font-size: clamp(23px, 7.2vw, 34px); line-height: 1.15; }
+  .skills-page-header h1 { font-size: clamp(24px, 8vw, 36px); }
   .neural-art { height: 320px; }
   .public-site .nav-links { background: #0A0A0A; border-color: #007BA744; }
 }
@@ -672,6 +732,10 @@ body { margin: 0; }
   50% { transform: translateY(-5px); }
 }
 @media (prefers-reduced-motion: reduce) {
+  .public-site :is(button, .primary-action, .secondary-action, .live-demo-link, .nav-contact, .about-socials a, .about-resume-button) {
+    transition: none;
+    transform: none;
+  }
   .brain-glow, .brain-image { animation: none; }
 }
 

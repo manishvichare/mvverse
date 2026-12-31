@@ -60,7 +60,7 @@ export default async function AboutPage() {
   return (
     <div className="about-page ai-grid-pattern">
       <div className="portfolio-container about-layout">
-        <aside className="about-sidebar">
+        <aside className="about-sidebar" data-scroll-reveal>
           <div className="about-photo">
             {about.profile_image_url
               ? <Image src={about.profile_image_url} alt={name} fill className="object-cover" priority />
@@ -72,29 +72,32 @@ export default async function AboutPage() {
         </aside>
 
         <div className="about-content">
-          <header>
-            <h1>{name}</h1>
+          <header data-scroll-reveal>
+            <h1>Origin Story</h1>
+            <p className="comic-section-label">About</p>
+            <p className="about-person-name">{name}</p>
             {about.tagline && <p className="about-tagline">{about.tagline}</p>}
           </header>
-          {(about.bio || about.interests) && <section>
+          {(about.bio || about.interests) && <section data-scroll-reveal>
             <h2>Background</h2>
             {about.bio && <p className="about-description">{about.bio}</p>}
             {about.interests && <p className="about-description"><strong>Interests</strong> · {about.interests}</p>}
           </section>}
-          {learning.length > 0 && <section>
+          {learning.length > 0 && <section data-scroll-reveal>
             <h2>Currently learning</h2>
             <div className="about-topics">{learning.map((topic, i) => <span className="project-tag" key={i}>{topic}</span>)}</div>
           </section>}
-          {(education.length > 0 || about.education) && <section>
+          {(education.length > 0 || about.education) && <section data-scroll-reveal>
             <h2>Education</h2>
             {education.length > 0 ? <Timeline items={education} /> : <p className="about-description">{about.education}</p>}
           </section>}
-          {events.length > 0 && <section>
+          {events.length > 0 && <section data-scroll-reveal>
             <h2>Hackathons &amp; experience</h2>
             <Timeline items={events} />
           </section>}
-          {achievements.length > 0 && <section>
-            <h2>Achievements &amp; certificates</h2>
+          {achievements.length > 0 && <section data-scroll-reveal>
+            <h2>Hall of Victories</h2>
+            <p className="comic-section-label">Certificates</p>
             <ul className="about-timeline">
               {achievements.map(item => <li key={item.id}>
                 <div className="timeline-marker" aria-hidden="true" />
@@ -109,8 +112,8 @@ export default async function AboutPage() {
               </li>)}
             </ul>
           </section>}
-          {about.goals && <section><h2>Goals</h2><p className="about-description">{about.goals}</p></section>}
-          {about.resume_url && <section id="resume"><h2>Resume</h2>
+          {about.goals && <section data-scroll-reveal><h2>Goals</h2><p className="about-description">{about.goals}</p></section>}
+          {about.resume_url && <section id="resume" data-scroll-reveal><h2>Resume</h2>
             <a className="about-resume-button" href={fileUrl(about.resume_url)} target="_blank" rel="noreferrer">View Resume</a>
           </section>}
         </div>

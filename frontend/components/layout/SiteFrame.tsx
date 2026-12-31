@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ScrollMotion } from "@/components/home/ScrollMotion";
 
 const DotGrid = dynamic(() => import("@/components/effects/DotGrid"), { ssr: false });
 
@@ -40,7 +41,9 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
         />
       </div>
       <Navbar />
-      <main className="min-h-[60vh]">{children}</main>
+      <main className="min-h-[60vh]">
+        {pathname === "/" ? children : <ScrollMotion className="site-scroll-motion">{children}</ScrollMotion>}
+      </main>
       <Footer />
     </div>
   );

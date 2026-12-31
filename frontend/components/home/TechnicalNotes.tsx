@@ -7,7 +7,7 @@ export function TechnicalNotes({ posts }: { posts: Blog[] }) {
     <section id="technical-notes" className="notes-section">
       <div className="portfolio-container">
         <div className="section-heading" data-scroll-reveal>
-          <h2>Technical Blogs</h2>
+          <div><h2>Technical Blogs</h2><p className="comic-section-label">Blog</p></div>
           <Link href="/blog" className="text-link">All posts </Link>
         </div>
         <p className="section-description" data-scroll-reveal>Short articles on AI, machine learning and the things I’m learning.</p>

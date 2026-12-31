@@ -44,7 +44,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
 
         {/* Post Metadata Header */}
-        <div className="space-y-3">
+        <div className="space-y-3" data-scroll-reveal>
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
             <span className="rounded-full bg-accent/10 px-2.5 py-0.5 font-semibold text-accent dark:bg-ai-violet/15 dark:text-ai-violet">
               Technical Blog
@@ -78,25 +78,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         {/* Cover Media */}
         {post.cover_image_url && (
-          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-neutral-950 shadow-md dark:border-neutral-800">
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-neutral-950 shadow-md dark:border-neutral-800" data-scroll-reveal>
             <Image src={post.cover_image_url} alt={post.title} fill className="object-cover" priority />
           </div>
         )}
 
         {/* Markdown Content */}
-        <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert">
+        <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert" data-scroll-reveal>
           <MarkdownRenderer content={post.content} />
         </div>
 
-        <PostInteractiveBar
-          postId={post.id}
-          postTitle={post.title}
-          slug={post.slug}
-          readingTime={post.reading_time_minutes}
-        />
+        <div data-scroll-reveal>
+          <PostInteractiveBar
+            postId={post.id}
+            postTitle={post.title}
+            slug={post.slug}
+            readingTime={post.reading_time_minutes}
+          />
+        </div>
 
         {/* Interactive Discussion */}
-        <PostComments slug={post.slug} />
+        <div data-scroll-reveal><PostComments slug={post.slug} /></div>
       </div>
     </article>
   );
