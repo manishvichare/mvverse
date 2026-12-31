@@ -10,15 +10,15 @@ export function createBrainNetwork(mobile: boolean) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
     return seed / 4294967296;
   };
-  const blue = new THREE.Color("#35caff");
-  const pink = new THREE.Color("#ff2d95");
+  const blue = new THREE.Color("#2f6bff");
+  const red = new THREE.Color("#e62429");
   const nodes: Node[] = [];
   const hemisphereCount = mobile ? 300 : 750;
   const cerebellumCount = mobile ? 100 : 250;
 
   function add(position: THREE.Vector3) {
     const blend = THREE.MathUtils.smoothstep(position.x, -0.22, 0.22);
-    nodes.push({ position, color: blue.clone().lerp(pink, blend) });
+    nodes.push({ position, color: blue.clone().lerp(red, blend) });
   }
   for (const side of [-1, 1]) {
     for (let i = 0; i < hemisphereCount; i++) {

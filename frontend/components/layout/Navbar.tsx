@@ -13,11 +13,10 @@ const links = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const progress = useRef<HTMLSpanElement>(null);
   const verticalProgress = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const line = progress.current;
+    const line = verticalProgress.current;
     if (!line) return;
     let frame = 0;
     function update() {
@@ -25,8 +24,7 @@ export function Navbar() {
       if (!line) return;
       const distance = document.documentElement.scrollHeight - window.innerHeight;
       const fraction = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
-      line.style.transform = `scaleX(${fraction})`;
-      if (verticalProgress.current) verticalProgress.current.style.transform = `scaleY(${fraction})`;
+      line.style.transform = `scaleY(${fraction})`;
     }
     function schedule() {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -83,7 +81,6 @@ export function Navbar() {
           <div className="nav-links mobile-nav-links">{renderLinks()}</div>
         </details>
       </nav>
-      <span className="nav-scroll-progress" ref={progress} aria-hidden="true" />
       <span className="vertical-scroll-progress" ref={verticalProgress} aria-hidden="true" />
     </header>
   );

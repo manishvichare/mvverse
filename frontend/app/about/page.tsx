@@ -73,7 +73,7 @@ export default async function AboutPage() {
 
         <div className="about-content">
           <header data-scroll-reveal>
-            <h1>Origin Story</h1>
+            <h1 className="comic-spider-title">Origin Story</h1>
             <p className="comic-section-label">About</p>
             <p className="about-person-name">{name}</p>
             {about.tagline && <p className="about-tagline">{about.tagline}</p>}

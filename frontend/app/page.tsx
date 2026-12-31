@@ -35,7 +35,7 @@ export default async function HomePage() {
               <a className="secondary-action" href="#technical-notes">Read technical blogs </a>
             </div>
           </div>
-          <NeuralVisual />
+          <NeuralVisual projectNames={projects.map(project => project.title)} skillNames={skills.map(skill => skill.name)} />
         </div>
       </section>
 
@@ -83,7 +83,7 @@ export default async function HomePage() {
       <HomeSkills skills={skills} />
       <section className="connect-section">
         <div className="portfolio-container connect-inner" data-scroll-reveal>
-          <div><h2>Let’s connect</h2><p>Open to learning opportunities and project conversations.</p></div>
+          <div><h2 className="comic-spider-title">Let’s connect</h2><p>Open to learning opportunities and project conversations.</p></div>
           <Link href="/contact" className="primary-action">Get in touch </Link>
         </div>
       </section>

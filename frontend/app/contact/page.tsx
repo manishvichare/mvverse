@@ -40,7 +40,7 @@ export default function ContactPage() {
     <div className="ai-grid-pattern min-h-screen pb-24 pt-12">
       <div className="mx-auto max-w-2xl px-6">
         <div className="text-center max-w-lg mx-auto" data-scroll-reveal>
-          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl dark:text-neutral-50">
+          <h1 className="comic-spider-title comic-spider-title--red mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl dark:text-neutral-50">
             Send a Signal
           </h1>
           <p className="comic-section-label">Contact</p>
