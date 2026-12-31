@@ -689,11 +689,16 @@ body { margin: 0; }
 }
 @media (max-width: 680px) {
   .public-site .hero-grid { grid-template-columns: 1fr; gap: 0; min-height: 0; }
-  .public-site .hero-copy { padding: 16px 0 0; }
+  .public-site .hero-copy { min-width: 0; padding: 16px 0 0; }
+  .public-site .hero-description { box-sizing: border-box; width: 100%; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .public-site .hero-actions { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .public-site .hero-actions > a { box-sizing: border-box; width: fit-content; max-width: 100%; white-space: normal; text-align: center; }
   .public-site .hero-copy h1 { margin-top: 8px; font-size: clamp(46px, 11vw, 74px); }
   .public-site .hero-copy h1.comic-hero-heading { margin: 12px 0 14px; font-size: clamp(23px, 7.2vw, 34px); line-height: 1.15; }
   .skills-page-header h1 { font-size: clamp(24px, 8vw, 36px); }
-  .neural-art { height: 320px; }
+  .neural-art { height: 280px; }
+  .neural-controls { padding: 8px 0 12px; }
+  .neural-caption { margin-bottom: 12px; }
   .public-site .nav-links { background: #0A0A0A; border-color: #007BA744; }
 }
 
