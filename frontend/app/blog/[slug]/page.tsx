@@ -60,7 +60,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="blog-byline">
             <span className="blog-byline-avatar" aria-hidden="true">MV</span>
             <span>By <Link href="/about">Manish Vichare</Link></span>
-            <span className="blog-byline-description">AI &amp; machine learning projects</span>
           </div>
 
           {tags.length > 0 && (
