@@ -305,11 +305,11 @@ export function NeuralVisual({ projectNames, skillNames }: { projectNames: strin
     };
     resize();
     drawRef.current = draw;
-    if ("ResizeObserver" in window) {
+    if (typeof ResizeObserver !== "undefined") {
       resizeObserver = new ResizeObserver(resize);
       resizeObserver.observe(canvas);
     } else window.addEventListener("resize", resize);
-    const visibilityObserver = "IntersectionObserver" in window
+    const visibilityObserver = typeof IntersectionObserver !== "undefined"
       ? new IntersectionObserver(([entry]) => {
         sectionVisibleRef.current = entry.isIntersecting;
         if (entry.isIntersecting) startFrames();
