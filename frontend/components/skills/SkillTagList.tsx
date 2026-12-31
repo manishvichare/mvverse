@@ -35,30 +35,17 @@ export function SkillCategoryCard({
   headingLevel?: "h2" | "h3";
   reveal?: boolean;
 }) {
-  const isToolsCategory = category.trim().toLowerCase() === "tools";
-  const vscode = isToolsCategory
-    ? skills.find(skill => /^(vs\s?code|visual studio code)$/i.test(skill.name.trim()))
-    : undefined;
-  const title = vscode?.name ?? category;
-  const displaySkills = vscode
-    ? skills.map(skill => skill.id === vscode.id ? { ...skill, name: category, icon: null } : skill)
-    : skills;
   const Heading = headingLevel;
-  const icon = vscode?.icon?.trim();
   const headingClasses = [
     headingLevel === "h3" ? "home-skills-card-title" : "",
-    vscode ? "skills-page-heading--neon" : "",
   ].filter(Boolean).join(" ") || undefined;
 
   return (
     <section className="skills-page-card" data-scroll-reveal={reveal ? true : undefined}>
       <Heading className={headingClasses}>
-        {icon && (isImageUrl(icon)
-          ? <img className="skills-page-heading-icon" src={icon} alt="" />
-          : <span className="skills-page-tag-icon-text" aria-hidden="true">{icon}</span>)}
-        {title}
+        {category}
       </Heading>
-      <SkillTagList skills={displaySkills} />
+      <SkillTagList skills={skills} />
     </section>
   );
 }

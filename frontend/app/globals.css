@@ -958,8 +958,6 @@ body { margin: 0; }
   overflow-wrap: anywhere;
 }
 .skills-page-card .home-skills-card-title { display: flex; align-items: center; gap: 8px; color: #70d1f1; font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
-.skills-page-card .skills-page-heading--neon { text-shadow: 0 0 7px #ff2d9570; }
-.skills-page-heading-icon { width: 24px; height: 24px; object-fit: contain; flex: 0 0 24px; }
 .skills-page-tags {
   display: flex;
   flex-wrap: wrap;
