@@ -462,9 +462,7 @@ body { margin: 0; }
   border-color: #007BA73d;
 }
 .public-site .portfolio-hero::before {
-  opacity: 1;
-  background-image: linear-gradient(#007BA714 1px, transparent 1px), linear-gradient(90deg, #007BA714 1px, transparent 1px);
-  background-size: 36px 36px;
+  display: none;
 }
 .public-site .hero-grid { min-height: 555px; grid-template-columns: 1fr 1.06fr; gap: 12px; }
 .public-site .student-label {
@@ -683,6 +681,28 @@ body { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .brain-glow, .brain-image { animation: none; }
 }
+
+/* Shared interactive DotGrid backdrop for public pages; content surfaces stay opaque. */
+.public-site { position: relative; isolation: isolate; }
+.global-dot-grid-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: .58;
+  pointer-events: none;
+}
+.global-dot-grid { position: relative; width: 100%; height: 100%; }
+.public-site > .portfolio-header { z-index: 40; background: #0A0A0ACF; }
+.public-site > main,
+.public-site > .portfolio-footer { position: relative; z-index: 1; }
+.public-site > .portfolio-footer { background: #0A0A0ACF; }
+.public-site .portfolio-home,
+.public-site .portfolio-hero,
+.public-site .work-section,
+.public-site .notes-section,
+.public-site .home-skills-section,
+.public-site .connect-section,
+.public-site main .ai-grid-pattern { background: transparent !important; }
 
 /* Homepage scroll reveals */
 [data-scroll-reveal] {
