@@ -11,6 +11,9 @@ const sections = [
   { href: "/admin/about", title: "Profile", description: "Update your biography and contact details." },
   { href: "/admin/skills", title: "Skills", description: "Organize your technical skills." },
   { href: "/admin/messages", title: "Messages", description: "Read messages from visitors." },
+  { href: "/admin/comments", title: "Blog discussions", description: "Review, approve or remove visitor comments." },
+  { href: "/admin/analytics", title: "Analytics", description: "View current projects, blog and message counts." },
+  { href: "/admin/settings", title: "Account settings", description: "View your signed-in admin account details." },
 ];
 
 export default function AdminOverviewPage() {

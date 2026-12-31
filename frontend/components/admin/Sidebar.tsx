@@ -12,7 +12,9 @@ const links = [
   { href: "/admin/skills", label: "Skills" },
   { href: "/admin/about", label: "About" },
   { href: "/admin/messages", label: "Messages" },
-  { href: "/admin/comments", label: "Blog comments" },
+  { href: "/admin/comments", label: "Blog discussions" },
+  { href: "/admin/analytics", label: "Analytics" },
+  { href: "/admin/settings", label: "Account settings" },
 ];
 
 export function Sidebar() {
