@@ -14,7 +14,7 @@ export function HomeSkills({ skills }: { skills: Skill[] }) {
     <section className="home-skills-section" id="skills">
       <div className="portfolio-container">
         <div className="section-heading" data-scroll-reveal>
-          <div><div className="eyebrow"><span /> TECHNICAL TOOLKIT</div><h2>Skills</h2></div>
+          <h2>Skills</h2>
           <Link href="/skills" className="text-link">View All Skills</Link>
         </div>
         {preview.length ? (

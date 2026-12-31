@@ -7,7 +7,7 @@ export function TechnicalNotes({ posts }: { posts: Blog[] }) {
     <section id="technical-notes" className="notes-section">
       <div className="portfolio-container">
         <div className="section-heading" data-scroll-reveal>
-          <div><div className="eyebrow"><span /> TECHNICAL WRITING</div><h2>Technical Blogs</h2></div>
+          <h2>Technical Blogs</h2>
           <Link href="/blog" className="text-link">All posts </Link>
         </div>
         <p className="section-description" data-scroll-reveal>Short articles on AI, machine learning and the things I’m learning.</p>
@@ -15,7 +15,6 @@ export function TechnicalNotes({ posts }: { posts: Blog[] }) {
           <div className="notes-grid">
             {published.map(post => (
               <Link href={`/blog/${post.slug}`} key={post.id} className="note-card" data-scroll-reveal>
-                <div className="note-meta"><span>TECHNICAL BLOG</span></div>
                 <h3>{post.title}</h3>
                 {post.excerpt && <p>{post.excerpt}</p>}
                 <div className="note-bottom">

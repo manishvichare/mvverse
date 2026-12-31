@@ -73,7 +73,6 @@ export default async function AboutPage() {
 
         <div className="about-content">
           <header>
-            <div className="eyebrow"><span /> ABOUT</div>
             <h1>{name}</h1>
             {about.tagline && <p className="about-tagline">{about.tagline}</p>}
           </header>

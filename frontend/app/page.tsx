@@ -34,9 +34,6 @@ export default async function HomePage() {
               <a className="primary-action" href="#work">Explore projects </a>
               <a className="secondary-action" href="#technical-notes">Read technical blogs </a>
             </div>
-            <div className="hero-topics" aria-label="Areas of interest">
-              <span>Artificial intelligence</span><span>Machine Learning</span><span>Python</span>
-            </div>
           </div>
           <NeuralVisual />
         </div>
@@ -45,7 +42,7 @@ export default async function HomePage() {
       <section id="work" className="work-section">
         <div className="portfolio-container">
           <div className="section-heading" data-scroll-reveal>
-            <div><div className="eyebrow"><span /> PRACTICAL WORK</div><h2>Selected projects</h2></div>
+            <h2>Selected projects</h2>
             <Link href="/projects" className="text-link">All projects </Link>
           </div>
           {showcase.length ? (
@@ -57,13 +54,10 @@ export default async function HomePage() {
                     {project.cover_image_url ? (
                       <Image src={project.cover_image_url} alt="" fill sizes="(max-width: 680px) 100vw, 33vw" className="project-cover-image" />
                     ) : (
-                      <svg viewBox="0 0 240 110" fill="none" aria-hidden="true">
-                        {Array.from({ length: 7 }, (_, i) => <rect key={i} x={64 + i * 7} y={14 + i * 5} width={112 - i * 14} height={82 - i * 10} rx="8" stroke="currentColor" />)}
-                      </svg>
+                      <span className="project-cover-empty">Preview image unavailable</span>
                     )}
                   </div>
                   <div className="project-card-copy">
-                    <span className="project-index">PROJECT</span>
                     <h3 className="project-title">{project.title}</h3><p>{project.short_description || "Explore this project and its implementation."}</p>
                     <div className="project-tags">
                       {(project.tech_stack || "").split(",").map(t => t.trim()).filter(Boolean).map((t, i) => <span className="project-tag" key={i}>{t}</span>)}
@@ -89,7 +83,7 @@ export default async function HomePage() {
       <HomeSkills skills={skills} />
       <section className="connect-section">
         <div className="portfolio-container connect-inner" data-scroll-reveal>
-          <div><div className="eyebrow"><span /> CONNECT</div><h2>Let’s connect</h2><p>Open to learning opportunities and project conversations.</p></div>
+          <div><h2>Let’s connect</h2><p>Open to learning opportunities and project conversations.</p></div>
           <Link href="/contact" className="primary-action">Get in touch </Link>
         </div>
       </section>

@@ -15,7 +15,6 @@ export default async function SkillsPage() {
     <div className="skills-page ai-grid-pattern">
       <div className="portfolio-container">
         <header className="skills-page-header">
-          <div className="eyebrow"><span /> SKILLS</div>
           <h1>Technical skills</h1>
           <p>Tools and topics grouped by area.</p>
         </header>
