@@ -1,0 +1,31 @@
+# --- Environments -----------------------------------------------------
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+
+# --- Python (backend) -----------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+backend/venv/
+backend/.venv/
+backend/*.db
+
+# --- Node (frontend) -----------------------------------------------------
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+
+# --- Uploads (dev-only local storage) --------------------------------------
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# --- OS / editor cruft -------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

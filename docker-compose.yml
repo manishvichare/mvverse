@@ -1,0 +1,56 @@
+# docker-compose.yml
+# Optional — spins up the backend API + Postgres for local dev.
+# The frontend is intentionally NOT included here: run it with `npm run dev`
+# on the host so hot-reload stays fast (see frontend/README.md).
+#
+# Usage:
+#   docker compose up --build
+#   docker compose down            # stop
+#   docker compose down -v         # stop + wipe the database volume
+
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mvverse
+      POSTGRES_PASSWORD: mvverse
+      POSTGRES_DB: mvverse
+    ports:
+      - "5432:5432"
+    volumes:
+      - mvverse_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mvverse"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://mvverse:mvverse@db:5432/mvverse
+      SECRET_KEY: ${SECRET_KEY:-change-this-secret-key-in-.env}
+      ENV: development
+      DEBUG: "true"
+      ALLOWED_ORIGINS: '["http://localhost:3000"]'
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - mvverse_uploads:/app/uploads
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+volumes:
+  mvverse_pg_data:
+  mvverse_uploads:

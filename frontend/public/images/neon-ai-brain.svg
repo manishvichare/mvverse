@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="570" viewBox="100 50 760 550">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#102332"/><stop offset=".72" stop-color="#0a1018"/><stop offset="1" stop-color="#0A0A0A"/></radialGradient>
+ <linearGradient id="light" x1="0" y1=".25" x2="1" y2=".65" gradientUnits="objectBoundingBox"><stop stop-color="#25c7ff"/><stop offset=".38" stop-color="#007BA7"/><stop offset=".65" stop-color="#9d5de9"/><stop offset=".85" stop-color="#FF2D95"/><stop offset="1" stop-color="#ff8ac9"/></linearGradient>
+ <radialGradient id="tissue" cx=".65" cy=".35" r=".8"><stop stop-color="#422043"/><stop offset=".46" stop-color="#142839"/><stop offset=".8" stop-color="#0c1b2b"/><stop offset="1" stop-color="#07101c"/></radialGradient>
+ <linearGradient id="stem"><stop stop-color="#007BA7"/><stop offset=".55" stop-color="#213152"/><stop offset="1" stop-color="#FF2D95"/></linearGradient>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+ <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+ <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#007BA7" stroke-opacity=".16"/></pattern>
+ <path id="cortex" d="M163 316 C148 286 162 252 182 229 C189 190 224 162 261 152 C287 115 328 102 373 102 C414 78 456 85 497 94 C538 80 581 97 614 116 C656 113 694 139 717 170 C754 183 777 216 783 252 C809 283 806 315 791 343 C787 372 763 397 733 405 C710 427 670 434 631 426 C598 448 563 449 531 437 C495 459 455 458 421 440 C384 451 342 438 318 417 C280 420 249 402 233 382 C201 376 177 354 163 316Z"/>
+ <clipPath id="clip"><use href="#cortex"/></clipPath>
+ <g id="folds" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M177 300 C193 285 191 256 215 244 S254 239 261 215 S277 181 300 176 S324 152 339 132"/>
+  <path d="M193 319 C209 302 204 279 223 266 S263 265 281 245 S285 210 307 198 S349 203 365 177 S371 140 389 117"/>
+  <path d="M208 341 C230 326 223 305 247 295 S281 305 301 284 S312 248 331 239 S369 251 386 230 S392 193 408 178 S425 145 418 112"/>
+  <path d="M239 365 C254 349 246 333 265 321 S302 331 323 310 S340 275 357 269 S397 279 413 259 S418 226 436 210 S455 184 450 157 S444 121 463 104"/>
+  <path d="M262 382 C281 365 272 348 293 344 S328 354 343 338 S360 308 379 303 S416 312 433 295 S439 263 459 251 S483 235 479 212 S468 178 483 158 S504 124 495 108"/>
+  <path d="M299 403 C305 383 321 374 337 377 S364 390 379 373 S383 345 404 338 S440 350 457 332 S463 299 485 286 S514 276 517 250 S500 213 511 190 S530 153 519 124"/>
+  <path d="M331 414 C351 401 368 412 386 405 S409 378 428 377 S457 390 477 373 S490 337 510 327 S544 317 551 295 S540 260 547 239 S567 212 556 191 S545 153 556 119"/>
+  <path d="M398 425 C416 408 435 420 452 412 S478 391 496 395 S523 401 538 383 S541 356 558 348 S587 337 590 314 S579 286 586 266 S611 240 598 220 S577 193 585 174 S603 149 599 130"/>
+  <path d="M456 438 C478 426 490 435 508 426 S533 409 551 414 S576 416 591 398 S604 369 623 358 S655 350 657 327 S643 300 648 279 S663 246 649 230 S621 208 626 188 S642 161 635 141"/>
+  <path d="M550 433 C573 421 594 431 610 415 S625 390 644 387 S675 378 681 359 S676 332 687 314 S710 286 696 267 S677 249 684 230 S704 205 692 181"/>
+  <path d="M633 419 C651 407 677 412 693 399 S716 374 732 368 S762 350 760 332 S744 307 753 289 S768 263 755 247 S733 224 736 207"/>
+  <path d="M710 402 C726 386 747 391 761 373 S779 349 781 327 S770 302 779 284"/>
+  <path d="M185 251 C208 251 221 228 230 213 S250 193 269 192"/>
+  <path d="M248 170 C270 166 282 151 305 149 S337 121 352 114"/>
+  <path d="M365 128 C381 145 397 139 407 127 S426 101 439 100"/>
+  <path d="M278 224 C295 217 311 222 324 211 S337 188 353 186"/>
+  <path d="M237 279 C250 277 264 283 275 275 S293 253 293 241"/>
+  <path d="M276 311 C295 313 306 300 315 290"/>
+  <path d="M345 226 C355 211 371 215 380 198 S387 170 399 158"/>
+  <path d="M372 288 C391 295 404 283 413 272"/>
+  <path d="M402 220 C421 216 423 201 427 184 S439 163 439 146"/>
+  <path d="M433 314 C444 299 458 300 472 290"/>
+  <path d="M466 236 C484 235 496 224 498 207"/>
+  <path d="M499 169 C515 164 533 149 532 129"/>
+  <path d="M520 234 C539 229 546 212 540 194 S539 169 546 155"/>
+  <path d="M502 307 C522 306 536 294 538 278"/>
+  <path d="M551 332 C568 321 574 305 570 289 S567 265 576 250"/>
+  <path d="M581 214 C597 208 613 194 608 177 S612 149 620 135"/>
+  <path d="M608 287 C630 276 637 256 626 239 S610 225 607 218"/>
+  <path d="M611 338 C631 327 641 311 635 292"/>
+  <path d="M661 215 C670 202 674 186 663 166 S646 148 642 140"/>
+  <path d="M690 248 C713 245 729 225 724 203"/>
+  <path d="M670 302 C685 292 690 276 684 261"/>
+  <path d="M699 349 C721 339 735 321 728 301 S716 283 722 267"/>
+  <path d="M753 280 C739 275 731 259 730 245"/>
+  <path d="M662 377 C679 380 698 366 707 353"/>
+  <path d="M359 359 C375 347 383 332 380 321"/>
+  <path d="M442 401 C453 385 464 381 478 379"/>
+  <path d="M563 400 C579 388 584 372 583 361"/>
+ </g>
+</defs>
+
+
+<g fill="#55c9ff" opacity=".55">
+ <circle cx="105" cy="211" r="2"/><circle cx="137" cy="402" r="2"/><circle cx="223" cy="110" r="2"/><circle cx="334" cy="70" r="1.8"/><circle cx="825" cy="199" r="2"/><circle cx="845" cy="369" r="2"/><circle cx="739" cy="494" r="1.8"/><circle cx="281" cy="479" r="1.5"/>
+</g>
+<g fill="#FF2D95" opacity=".65"><circle cx="824" cy="255" r="2.5"/><circle cx="788" cy="420" r="2"/><circle cx="650" cy="95" r="2"/><circle cx="195" cy="390" r="1.8"/></g>
+<use href="#cortex" fill="none" stroke="url(#light)" stroke-width="14" opacity=".52" filter="url(#soft)"/>
+<!-- Brainstem and cerebellum -->
+<path d="M459 401 C475 429 494 447 504 478 C514 510 514 544 532 569 L563 565 C552 535 551 506 541 480 C534 451 550 427 560 411Z" fill="#10192d" stroke="url(#stem)" stroke-width="3"/>
+<g fill="none" stroke="url(#stem)" stroke-width="1.6" opacity=".8">
+ <path d="M474 414 Q512 461 520 509 T539 565"/><path d="M486 417 Q524 466 528 510 T546 565"/><path d="M500 417 Q533 459 537 509 T553 562"/>
+</g>
+<path d="M550 412 C576 392 619 389 657 401 C688 405 719 425 721 453 C720 486 691 509 650 516 C612 527 568 513 548 491 C530 468 532 436 550 412Z" fill="#172136" stroke="url(#light)" stroke-width="2.5"/>
+<g fill="none" stroke="url(#light)" stroke-width="2" opacity=".8">
+ <path d="M549 433 Q618 409 699 430"/><path d="M543 445 Q616 421 711 442"/><path d="M541 457 Q619 435 716 453"/><path d="M542 469 Q621 450 713 465"/><path d="M548 480 Q621 462 704 478"/><path d="M558 491 Q622 478 689 490"/><path d="M577 503 Q632 492 667 502"/>
+</g>
+<use href="#cortex" fill="url(#tissue)" stroke="url(#light)" stroke-width="4"/>
+<g clip-path="url(#clip)">
+ <use href="#folds" stroke="#020a16" stroke-width="12" opacity=".85"/>
+ <use href="#folds" stroke="url(#light)" stroke-width="7" filter="url(#glow)" opacity=".9"/>
+ <use href="#folds" stroke="url(#light)" stroke-width="3.4" opacity=".95"/>
+ <use href="#folds" stroke="#c7e9ff" stroke-width=".75" opacity=".75"/>
+ <path d="M176 308 C257 295 284 317 345 289 S429 266 470 279 S541 304 579 286 S635 261 682 272" fill="none" stroke="#07101b" stroke-width="8" opacity=".55"/>
+</g>
+<use href="#cortex" fill="none" stroke="url(#light)" stroke-width="2.5"/>
+<g fill="#d7f5ff"><circle cx="232" cy="266" r="3"/><circle cx="351" cy="187" r="3"/><circle cx="433" cy="296" r="3"/><circle cx="553" cy="295" r="3"/></g>
+<g fill="#ff83c8"><circle cx="626" cy="239" r="3"/><circle cx="698" cy="267" r="3"/><circle cx="759" cy="332" r="3"/></g>
+<g stroke="#007BA7" stroke-width="1" opacity=".8" fill="none"><path d="M114 305 H148"/><path d="M808 315 H848"/><path d="M827 310 v10"/><path d="M466 66 v12 M460 72 h12"/></g>
+
+</svg>
