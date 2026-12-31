@@ -67,7 +67,7 @@ export default async function AboutPage() {
               : <span aria-label={name}>{name.split(" ").map(n => n[0]).slice(0, 2).join("")}</span>}
           </div>
           <div className="about-socials">
-            {links.map(link => <a key={link.label} className={["LinkedIn", "LeetCode", "Instagram", "YouTube"].includes(link.label) ? "about-social-pink" : undefined} href={link.href!} target="_blank" rel="noreferrer">{link.label}</a>)}
+            {links.map(link => <a key={link.label} className={["GitHub", "LinkedIn", "LeetCode", "Instagram", "YouTube"].includes(link.label) ? "about-social-pink" : undefined} href={link.href!} target="_blank" rel="noreferrer">{link.label}</a>)}
           </div>
         </aside>
 
