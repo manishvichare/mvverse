@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/layout/Navbar";
@@ -10,8 +11,45 @@ const DotGrid = dynamic(() => import("@/components/effects/DotGrid"), { ssr: fal
 
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const scrollProgress = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const bar = scrollProgress.current;
+    if (!bar || pathname.startsWith("/admin")) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0
+        ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+        : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    const observer = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(scheduleUpdate)
+      : undefined;
+    observer?.observe(document.body);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      observer?.disconnect();
+    };
+  }, [pathname]);
+
   if (pathname.startsWith("/admin")) return <div className="admin-frame">{children}</div>;
   return (
+    <>
+    <span id="scroll-progress" ref={scrollProgress} aria-hidden="true" />
     <div className="public-site">
       <div className="global-dot-grid-layer" aria-hidden="true">
         <DotGrid
@@ -46,5 +84,6 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       </main>
       <Footer />
     </div>
+    </>
   );
 }

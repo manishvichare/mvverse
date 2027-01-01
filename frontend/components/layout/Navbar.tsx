@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
 
 const links = [
   { href: "/#work", label: "Projects" },
@@ -13,34 +12,6 @@ const links = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const verticalProgress = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const line = verticalProgress.current;
-    if (!line) return;
-    let frame = 0;
-    function update() {
-      frame = 0;
-      if (!line) return;
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
-      const fraction = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
-      line.style.transform = `scaleY(${fraction})`;
-    }
-    function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : undefined;
-    observer?.observe(document.body);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      observer?.disconnect();
-    };
-  }, [pathname]);
 
   const renderLinks = () => (
     <>
@@ -81,7 +52,6 @@ export function Navbar() {
           <div className="nav-links mobile-nav-links">{renderLinks()}</div>
         </details>
       </nav>
-      <span className="vertical-scroll-progress" ref={verticalProgress} aria-hidden="true" />
     </header>
   );
 }

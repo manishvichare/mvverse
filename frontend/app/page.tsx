@@ -30,7 +30,7 @@ export default async function HomePage() {
             <h1 className="comic-hero-heading"><strong>Learning AI.</strong><br /><em>Building it.</em></h1>
             <p className="hero-name">I’m {name}</p>
             <p className="hero-description">I turn ideas in AI and Machine Learning into practical projects and technical blogs.</p>
-            <div className="hero-actions">
+            <div className="hero-buttons">
               <a className="primary-action" href="#work">Explore Projects</a>
               <a className="secondary-action" href="#technical-notes">Read technical blogs </a>
             </div>
