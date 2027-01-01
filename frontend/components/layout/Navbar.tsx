@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const links = [
@@ -30,13 +31,13 @@ export function Navbar() {
           if (menu) menu.open = false;
         }}>
           <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="12 12 86 86" fill="none" className="brand-brain">
-              <g stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M55 29c-8-11-23-4-24 5-11 1-16 13-11 21-6 10 1 22 12 23 5 13 19 14 23 5 5 9 20 7 24-4 13-2 18-15 12-24 5-10-1-20-12-23-3-11-17-13-24-3z M55 29v54" />
-                <path d="M32 36c10 2 13 10 11 17m-23 2c12-5 21 0 24 9m-12 14c4-8 12-11 17-10m30-34c-10 2-13 10-11 17m23 4c-12-5-21 0-24 9m12 14c-4-8-12-11-17-10" />
-              </g>
-              <circle cx="55" cy="55" r="4.5" fill="#FF2D95" />
-            </svg>
+            <Image
+              src="/logo-full.png"
+              alt=""
+              width={44}
+              height={44}
+              className="brand-photo-image"
+            />
           </span>
           <span className="brand-name">Manish Vichare</span>
         </Link>
