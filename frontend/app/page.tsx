@@ -19,6 +19,12 @@ export default async function HomePage() {
     skillsApi.list().catch(() => []),
   ]);
   const name = portfolioDisplayName(about?.full_name);
+  const profileLinks = [
+    { label: "GitHub", href: about?.github_url },
+    { label: "LinkedIn", href: about?.linkedin_url },
+    { label: "LeetCode", href: about?.leetcode_url },
+    { label: "Instagram", href: about?.instagram_url },
+  ].filter(link => link.href);
   const selected = projects.filter(project => project.is_featured);
   const showcase = (selected.length ? selected : projects).slice(0, 3);
 
@@ -36,6 +42,34 @@ export default async function HomePage() {
             </div>
           </div>
           <NeuralVisual projectNames={projects.map(project => project.title)} skillNames={skills.map(skill => skill.name)} />
+        </div>
+      </section>
+
+      <section className="about-page home-about-section" aria-labelledby="home-about-title">
+        <div className="portfolio-container about-layout">
+          <aside className="about-sidebar" data-scroll-reveal>
+            <div className="about-photo">
+              {about?.profile_image_url
+                ? <Image src={about.profile_image_url} alt={name} fill sizes="(max-width: 767px) 160px, 290px" className="object-cover" priority />
+                : <span aria-label={name}>{name.split(" ").map(part => part[0]).slice(0, 2).join("")}</span>}
+            </div>
+            <div className="about-socials">
+              {profileLinks.map(link => <a key={link.label} className="about-social-pink" href={link.href!} target="_blank" rel="noreferrer">{link.label}</a>)}
+            </div>
+          </aside>
+
+          <div className="about-content home-about-content">
+            <header data-scroll-reveal>
+              <h2 id="home-about-title" className="comic-spider-title home-about-title">Origin Story</h2>
+              <p className="comic-section-label">About</p>
+              <p className="about-person-name">{name}</p>
+              <p className="about-tagline">AI &amp; ML Engineering Student | Building Ideas into Intelligent Solutions</p>
+            </header>
+            <section data-scroll-reveal>
+              <p className="about-description">I'm an AI &amp; Machine Learning engineering student passionate about technology, problem-solving, and building things that make a difference.</p>
+              <Link className="about-link" href="/about">Read my full story</Link>
+            </section>
+          </div>
         </div>
       </section>
 

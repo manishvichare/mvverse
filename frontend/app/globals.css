@@ -1205,6 +1205,7 @@ body { margin: 0; }
 }
 .about-content { min-width: 0; }
 .about-content h1 { color: #f0f5fa; font-size: clamp(32px, 4vw, 56px); font-weight: 750; line-height: 1.12; margin: 0 0 8px; }
+.home-about-section .home-about-title { margin: 0 0 8px; font-size: clamp(32px, 4vw, 56px); line-height: 1.12; }
 .about-tagline, .about-organization { color: #70d1f1; }
 .about-content section { margin-top: 25px; }
 .about-content h2 { color: #70d1f1; font-size: 21px; font-weight: 700; margin-bottom: 8px; }
